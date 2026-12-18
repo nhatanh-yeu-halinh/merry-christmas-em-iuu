@@ -74,10 +74,11 @@ button:focus-visible{outline:3px solid var(--rose2);outline-offset:3px}
 .lights .b{animation:blink 1.8s ease-in-out infinite alternate}
 .c0{fill:#ff4d64;color:#ff4d64}.c1{fill:#ffd36e;color:#ffd36e}.c2{fill:#5fd39a;color:#5fd39a}.c3{fill:#7cc4ff;color:#7cc4ff}
 @keyframes blink{from{opacity:.3}to{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
-.sleigh{position:fixed;top:clamp(120px,23vh,230px);left:0;width:clamp(200px,24vw,290px);pointer-events:none;animation:fly 30s linear 2s infinite both}
+.sleigh{position:fixed;top:clamp(120px,23vh,230px);left:0;width:clamp(200px,24vw,290px);pointer-events:none;animation:fly 15s linear 1s infinite both}
 .sleigh .bob{animation:bob 1.3s ease-in-out infinite alternate}.trail circle{fill:#ffe29a;animation:blink 1s ease-in-out infinite alternate}
 .trail circle:nth-child(even){animation-delay:-.5s}
-@keyframes fly{0%{transform:translate(105vw,30px)}42%{transform:translate(-70vw,-50px)}100%{transform:translate(-70vw,-50px)}}
+@keyframes fly{0%{transform:translate(105vw,30px)}78%{transform:translate(-70vw,-50px)}100%{transform:translate(-70vw,-50px)}}
+#bgsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes bob{to{transform:translateY(-7px) rotate(-2deg)}}
 .player{position:fixed;left:16px;top:50%;transform:translateY(-50%);width:236px;max-height:calc(100vh - 40px);overflow:auto;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .player .mini{display:none}
@@ -113,6 +114,7 @@ button:focus-visible{outline:3px solid var(--rose2);outline-offset:3px}
 </head>
 <body>
 <div class="sky"></div><div class="sky b"></div>
+<canvas id="bgsnow" aria-hidden="true"></canvas>
 <div class="lights" id="lights"></div>
 <div class="sleigh"><svg viewBox="0 0 330 100" aria-hidden="true"><g class="bob">
 <g class="trail"><circle cx="262" cy="70" r="2.2"/><circle cx="280" cy="62" r="1.6"/><circle cx="296" cy="74" r="2"/><circle cx="312" cy="66" r="1.4"/><circle cx="322" cy="78" r="1.2"/></g>
@@ -297,6 +299,21 @@ function drawLights(){const w=innerWidth,h=62,sw=Math.max(2,Math.round(w/330)),s
    bulbs+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><rect x="-2.5" y="-1" width="5" height="5" rx="1" fill="#4a5560"/><ellipse class="b c'+(k%4)+'" cy="9" rx="4.3" ry="6.8" style="animation-delay:-'+((k*.53)%1.8).toFixed(2)+'s"/></g>';k++}}
  $('lights').innerHTML='<svg aria-hidden="true"><path d="'+path+'" stroke="#2f4034" stroke-width="2" fill="none"/>'+bulbs+'</svg>'}
 drawLights();addEventListener('resize',drawLights);
+
+// soft snowfall in the page background
+{const cv=$('bgsnow'),x=cv.getContext('2d');let W=0,H=0,F=[];
+ const mk=(y)=>{const z=Math.random();return{x:Math.random()*W,y:y??Math.random()*H,r:.8+z*2.6,z,vy:12+z*26,sw:8+Math.random()*22,ph:Math.random()*7,sp:.3+Math.random()*.7,
+  a:.35+z*.5,flake:z>.82&&Math.random()<.6,rot:Math.random()*7,pink:Math.random()<.12}};
+ const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.round(Math.min(140,W*H/9000)*(reduce?.4:1));F=Array.from({length:n},()=>mk())};
+ size();addEventListener('resize',size);
+ const star=(f)=>{x.save();x.translate(f.x+Math.sin(f.ph)*f.sw,f.y);x.rotate(f.rot);x.strokeStyle='rgba(255,255,255,'+f.a+')';x.lineWidth=1.1;x.lineCap='round';const L=f.r*2.6;
+  for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,L);x.moveTo(0,L*.55);x.lineTo(L*.25,L*.75);x.moveTo(0,L*.55);x.lineTo(-L*.25,L*.75);x.stroke()}x.restore()};
+ let last=performance.now();
+ const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;x.clearRect(0,0,W,H);
+  for(const f of F){f.y+=f.vy*dt*(reduce?.4:1);f.ph+=f.sp*dt;f.rot+=dt*.4;if(f.y>H+10)Object.assign(f,mk(-10));
+   if(f.flake)star(f);else{const px=f.x+Math.sin(f.ph)*f.sw,g=x.createRadialGradient(px,f.y,0,px,f.y,f.r*2.2);
+    g.addColorStop(0,f.pink?'rgba(255,214,226,'+f.a+')':'rgba(255,255,255,'+f.a+')');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(px,f.y,f.r*2.2,0,7);x.fill()}}
+  requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 $('open').onclick=()=>{$('letter').hidden=false;if(!window.__musicOn())chime();hearts();$('close').focus()};
 let pi=0;const NP=PH.length,showPh=i=>{pi=(i+NP)%NP;$('big').src=PH[pi];$('pn').textContent=(pi+1)+'/'+NP};
@@ -495,7 +512,7 @@ stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag
  energy=Math.min(4,energy+Math.hypot(dx,dy)*.012);window.__ring(Math.hypot(dx,dy));wob=Math.min(1,wob+Math.hypot(dx,dy)*.004);idle=0});
 const ray=new T.Raycaster(), pv2=new T.Vector2(), hv=new T.Vector3();
 // tap a character: it hops and says something sweet
-const LINES=[['Thương anh nhiều lắm!','Anh ơi, Noel vui nha!','Ôm em cái nào','Anh là quà Noel của em'],['Em iuu ơi!','Noel này có em rồi','Thương em nhất trên đời','Đi chơi Noel với anh nha?']];
+const LINES=[['Yêu anh nhiều lắm!','Anh ơi, Noel vui nha!','Ôm em cái nào','Anh là quà Noel của em'],['Em iuu ơi!','Noel này có em rồi','Yêu em nhất trên đời','Đi chơi Noel với anh nha?']];
 const jumpAt=[-9e9,-9e9], said=[0,0];let talk=-1, talkAt=0;
 function poke(i){jumpAt[i]=performance.now();talk=i;talkAt=jumpAt[i];const b=$('bubble');b.hidden=true;void b.offsetWidth;b.textContent=LINES[i][said[i]++%LINES[i].length]+' ♥';b.hidden=false;bell(.6);bell(.4,.08)}
 window.__poke=poke;
