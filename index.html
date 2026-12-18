@@ -30,7 +30,7 @@ body.eve{--sky1:#0d1638;--sky2:#4a1830}
 #stage{position:fixed;inset:0;touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
 #stage canvas{display:block;width:100%;height:100%}
-.top{position:fixed;top:0;left:0;right:0;text-align:center;padding:clamp(18px,4vh,40px) 16px 0;pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;text-align:center;padding:clamp(34px,5vh,52px) 16px 0;pointer-events:none}
 .kicker{margin:0;font-weight:800;color:var(--soft);font-size:15px;pointer-events:auto;user-select:none;display:inline-block}
 h1{margin:2px 0 0;font:800 clamp(32px,6vw,50px)/1.05 "Baloo 2",Nunito,sans-serif;text-wrap:balance}
 .bottom{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px))}
@@ -69,6 +69,39 @@ button:focus-visible{outline:3px solid var(--rose2);outline-offset:3px}
 .pol img{width:100%;max-height:calc(100vh - 170px);object-fit:contain;display:block;border-radius:3px;background:#f3ebe6}
 .pol figcaption{margin:10px 0 2px;font:800 22px "Baloo 2",sans-serif;color:#a8243a}.pol figcaption span{font:700 13px Nunito,sans-serif;color:#8a6a72;margin-left:6px}
 .pol .row{display:flex;gap:10px;justify-content:center}.pol button{background:#ffe3ea;color:#b8283b}
+.lights{position:fixed;top:0;left:0;right:0;height:80px;pointer-events:none}
+.lights svg{width:100%;height:100%;overflow:visible}
+.lights .b{animation:blink 1.8s ease-in-out infinite alternate}
+.c0{fill:#ff4d64;color:#ff4d64}.c1{fill:#ffd36e;color:#ffd36e}.c2{fill:#5fd39a;color:#5fd39a}.c3{fill:#7cc4ff;color:#7cc4ff}
+@keyframes blink{from{opacity:.3}to{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
+.sleigh{position:fixed;top:clamp(120px,23vh,230px);left:0;width:clamp(200px,24vw,290px);pointer-events:none;animation:fly 30s linear 2s infinite both}
+.sleigh .bob{animation:bob 1.3s ease-in-out infinite alternate}.trail circle{fill:#ffe29a;animation:blink 1s ease-in-out infinite alternate}
+.trail circle:nth-child(even){animation-delay:-.5s}
+@keyframes fly{0%{transform:translate(105vw,30px)}42%{transform:translate(-70vw,-50px)}100%{transform:translate(-70vw,-50px)}}
+@keyframes bob{to{transform:translateY(-7px) rotate(-2deg)}}
+.player{position:fixed;left:16px;top:50%;transform:translateY(-50%);width:236px;max-height:calc(100vh - 40px);overflow:auto;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.player .mini{display:none}
+.deck{position:relative;width:204px;height:224px;margin:-6px auto 2px;cursor:grab;touch-action:none}.deck canvas{display:block;width:100%;height:100%}
+.disc{position:absolute;left:0;top:6px;width:140px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#ffd36e;font-size:15px;
+ background:conic-gradient(from 30deg,rgba(255,255,255,.12),transparent 12%,transparent 50%,rgba(255,255,255,.1) 62%,transparent 75%),radial-gradient(circle,#d8344a 0 18%,#fff2 18.5% 19.5%,transparent 20%),repeating-radial-gradient(circle,#18171c 0 1.6px,#26242c 1.6px 3.2px);
+ box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 3px #111;animation:spin 3.4s linear infinite paused}
+.playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.np{margin:0;font:800 19px/1.2 "Baloo 2",sans-serif;text-align:center}.na{margin:0 0 8px;font-size:13px;color:var(--soft);text-align:center}
+.pc{display:flex;justify-content:center;gap:8px}.pc button{width:44px;padding:0;display:grid;place-items:center}.pc .main{width:52px}
+.tl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px}
+.tl button{width:100%;min-height:36px;padding:0 10px;border-radius:12px;text-align:left;font:700 14px Nunito,sans-serif;background:transparent;color:var(--soft)}
+.tl button.on{background:rgba(255,255,255,.1);color:#ffd36e}
+.bubble{position:fixed;left:0;top:0;z-index:2;pointer-events:none;background:#fffaf6;color:#a8243a;font:800 15px/1.25 Nunito,sans-serif;padding:8px 12px;border-radius:16px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3);transform:translate(-50%,-100%);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fffaf6}
+.bubble[hidden]{display:none}
+@media(max-width:980px){
+ .player{top:clamp(104px,15vh,140px);left:10px;transform:none;width:auto;padding:0;border-radius:50%;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+ .player .mini{display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line)}
+ .player .mini .disc{position:static;width:46px;box-shadow:none;font-size:0}
+ .player .pbody{display:none;position:absolute;top:66px;left:0;width:min(280px,calc(100vw - 20px));max-height:calc(100vh - 190px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+ .player.open .pbody{display:block}}
+@media(prefers-reduced-motion:reduce){.sleigh{display:none}.lights .b{animation:none}.disc{animation:none}}
 .heart{position:fixed;top:-30px;color:var(--rose);font-size:22px;pointer-events:none;z-index:6;animation:fall linear forwards}
 @keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
 @keyframes up{to{opacity:1;transform:none}}
@@ -80,14 +113,52 @@ button:focus-visible{outline:3px solid var(--rose2);outline-offset:3px}
 </head>
 <body>
 <div class="sky"></div><div class="sky b"></div>
+<div class="lights" id="lights"></div>
+<div class="sleigh"><svg viewBox="0 0 330 100" aria-hidden="true"><g class="bob">
+<g class="trail"><circle cx="262" cy="70" r="2.2"/><circle cx="280" cy="62" r="1.6"/><circle cx="296" cy="74" r="2"/><circle cx="312" cy="66" r="1.4"/><circle cx="322" cy="78" r="1.2"/></g>
+<path d="M58 50 L160 58 M118 51 L160 60" stroke="#e9b949" stroke-width="1.4" fill="none"/>
+<g><path d="M26 62 l-6 9 l-6 3 M32 63 l-3 10 M48 62 l9 8 M52 60 l11 5" stroke="#7a4a2a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="39" cy="55" rx="20" ry="9.5" fill="#a86b45"/><circle cx="59" cy="51" r="3.5" fill="#fff"/>
+<path d="M24 52 q-4 -8 -4 -12" stroke="#a86b45" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M19 33 l-3 -9 m1.5 4 l-6 -3 M23 33 l3 -9 m-1.5 4 l6 -3" stroke="#6b4226" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="19" cy="39" r="7.5" fill="#b77a50"/><ellipse cx="12" cy="42.5" rx="4.5" ry="3.2" fill="#d4a074"/>
+<ellipse cx="25" cy="35" rx="3.5" ry="2" fill="#8a5636" transform="rotate(-30 25 35)"/>
+<circle cx="18" cy="37" r="1.3" fill="#222"/><circle cx="7" cy="42" r="6" fill="#ff3b4f" opacity=".35"/><circle cx="8" cy="42" r="2.7" fill="#ff3b4f"/>
+<path d="M21 47 q5 3 9 1" stroke="#d8344a" stroke-width="2.2" fill="none"/><circle cx="25" cy="49.5" r="2" fill="#ffd36e"/></g><g><path d="M86 62 l-6 9 l-6 3 M92 63 l-3 10 M108 62 l9 8 M112 60 l11 5" stroke="#7a4a2a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<ellipse cx="99" cy="55" rx="20" ry="9.5" fill="#a86b45"/><circle cx="119" cy="51" r="3.5" fill="#fff"/>
+<path d="M84 52 q-4 -8 -4 -12" stroke="#a86b45" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M79 33 l-3 -9 m1.5 4 l-6 -3 M83 33 l3 -9 m-1.5 4 l6 -3" stroke="#6b4226" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="79" cy="39" r="7.5" fill="#b77a50"/><ellipse cx="72" cy="42.5" rx="4.5" ry="3.2" fill="#d4a074"/>
+<ellipse cx="85" cy="35" rx="3.5" ry="2" fill="#8a5636" transform="rotate(-30 85 35)"/>
+<circle cx="78" cy="37" r="1.3" fill="#222"/><circle cx="68" cy="42" r="2.7" fill="#3a2418"/>
+<path d="M81 47 q5 3 9 1" stroke="#d8344a" stroke-width="2.2" fill="none"/><circle cx="85" cy="49.5" r="2" fill="#ffd36e"/></g>
+<circle cx="214" cy="38" r="15" fill="#3d9a6c"/><path d="M206 26 q8 -8 16 0" stroke="#2c7552" stroke-width="3" fill="none"/>
+<ellipse cx="190" cy="42" rx="14" ry="13" fill="#d8344a"/><rect x="176" y="44" width="28" height="4" fill="#2a1a1a"/>
+<path d="M184 38 l-12 -10" stroke="#d8344a" stroke-width="6" stroke-linecap="round"/><circle cx="171" cy="27" r="3.6" fill="#3d9a6c"/>
+<circle cx="181" cy="28" r="6.8" fill="#ffdcc5"/><ellipse cx="180" cy="36" rx="7.5" ry="7.5" fill="#fff"/><circle cx="178" cy="27" r="1.1" fill="#222"/><circle cx="175.5" cy="30" r="1.6" fill="#ffa3b8"/>
+<path d="M174 23 q8 -16 20 -4 l3 7" fill="#d8344a"/><circle cx="198" cy="27" r="3.2" fill="#fff"/><rect x="172" y="20.5" width="17" height="5" rx="2.5" fill="#fff"/>
+<path d="M150 50 h74 q12 0 15 -14 l5 -6 q5 7 -1 22 q-6 15 -23 15 h-63 q-10 0 -7 -17 z" fill="#c42c42"/>
+<path d="M152 52 h70 q10 0 14 -12" stroke="#ffd36e" stroke-width="2.5" fill="none"/>
+<path d="M164 67 v10 M214 67 v10" stroke="#e9b949" stroke-width="2.5"/><path d="M140 79 h96 q12 0 14 -11" stroke="#e9b949" stroke-width="3" stroke-linecap="round" fill="none"/>
+</g></svg></div>
 <div id="stage" role="img" aria-label="Quả cầu tuyết 3D: cây thông Noel và hai nhân vật nhỏ nắm tay nhau, tuyết bay khi lắc"></div>
 <header class="top">
  <p class="kicker" id="kicker">Mùa Noel đầu tiên của chúng mình</p>
  <h1 id="title">Giáng sinh này có em iuu <svg class="hrt" viewBox="0 0 32 29" aria-label="trái tim"><path d="M16 28C7 21 1 15.5 1 9.2 1 4.6 4.6 1 9 1c2.9 0 5.4 1.6 7 4 1.6-2.4 4.1-4 7-4 4.4 0 8 3.6 8 8.2C31 15.5 25 21 16 28z"/></svg></h1>
  <div id="pv" hidden>Đang xem trước lời chúc <button id="pvx">Thoát</button></div>
 </header>
+<aside class="player" id="player" aria-label="Máy hát Noel">
+ <button class="mini" id="pmini" aria-label="Mở máy hát" aria-expanded="false"><span class="disc"></span></button>
+ <div class="pbody">
+  <div class="deck" id="deck" role="img" aria-label="Máy hát đĩa 3D"></div>
+  <p class="np" id="np">Jingle Bells</p><p class="na" id="na">Hộp nhạc Noel</p>
+  <div class="pc"><button id="pprev" aria-label="Bài trước"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="pplay" class="main" aria-label="Phát"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></button><button id="pnext" aria-label="Bài sau"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+  <ol class="tl" id="tl"></ol>
+ </div>
+</aside>
+<div class="bubble" id="bubble" hidden></div>
 <div class="bottom">
-<p class="hint" id="hint">Kéo để lắc quả cầu, chạm vào ảnh trên cây thông nha</p>
+<p class="hint" id="hint">Kéo để lắc quả cầu, chạm vào ảnh hoặc hai bạn nhỏ nha</p>
 <section class="panel" aria-live="polite">
  <p class="mc">Merry Christmas</p>
  <p id="label">Còn bấy nhiêu nữa là đến đêm Noel 24/12</p>
@@ -157,7 +228,7 @@ $('kicker').addEventListener('click',()=>{const t=Date.now();taps=t-tapT<700?tap
 // music box: "We Wish You a Merry Christmas" opening
 let ac;
 function chime(){
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+ if(!getAC())return;
  const N={G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698};
  const seq='G4 C5 C5 D5 C5 B4 A4 A4 A4 D5 D5 E5 D5 C5 B4 G4 G4 E5 E5 F5 E5 D5 C5 A4 G4 G4 A4 D5 B4 C5'.split(' ');
  const len=[1,1,.5,.5,.5,.5,1,1,1,1,.5,.5,.5,.5,1,1,1,1,.5,.5,.5,.5,1,1,.5,.5,1,1,1,2];
@@ -173,7 +244,61 @@ function hearts(){
   e.style.setProperty('--r',(Math.random()*90-45)+'deg');e.style.animationDuration=3+Math.random()*3+'s';e.style.animationDelay=Math.random()*1.5+'s';
   document.body.appendChild(e);setTimeout(()=>e.remove(),8000)}
 }
-$('open').onclick=()=>{$('letter').hidden=false;chime();hearts();$('close').focus()};
+
+// ---- sound: shared audio context, sleigh-bell jingle, Christmas music box player ----
+const getAC=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac};
+let lastBell=0;
+function bell(v=1,delay=0){const c=getAC();if(!c)return;const t=c.currentTime+delay,f=[2093,2349,2637,2794,3136][Math.random()*5|0]*(1+Math.random()*.02);
+ [[1,.06],[2.76,.025],[5.4,.012]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.45/r**.3);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.6)})}
+window.__ring=sp=>{const n=performance.now();if(sp>6&&n-lastBell>85){lastBell=n;bell(Math.min(1,sp/30)*.8);if(Math.random()<.4)bell(.5,.05)}};
+window.__shakeBells=()=>{for(let i=0;i<7;i++)bell(.9-i*.08,i*.09+Math.random()*.03)};
+const SONGS=[
+ ['Jingle Bells',.27,'E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 E5 1 D5 1 D5 1 E5 1 D5 2 G5 2 E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 G5 1 G5 1 F5 1 D5 1 C5 4'],
+ ['We Wish You a Merry Christmas',.32,'G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3 G4 1 C5 1 C5 1 C5 1 B4 2 B4 1 C5 1 B4 1 A4 1 G4 2 D5 1 E5 1 D5 1 C5 1 G5 1 G4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3'],
+ ['Silent Night',.42,'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 B4 3 C5 2 C5 1 G4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 A4 2 A4 1 C5 1.5 B4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 F5 1.5 D5 .5 B4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6'],
+ ['Deck the Halls',.3,'D5 1.5 C5 .5 B4 1 A4 1 G4 1 A4 1 B4 1 G4 1 A4 .5 B4 .5 C5 .5 A4 .5 B4 1.5 A4 .5 G4 1 F#4 1 G4 2 D5 1.5 C5 .5 B4 1 A4 1 G4 1 A4 1 B4 1 G4 1 A4 .5 B4 .5 C5 .5 A4 .5 B4 1.5 A4 .5 G4 1 F#4 1 G4 2 A4 1.5 B4 .5 C5 1 A4 1 B4 1.5 C5 .5 D5 1 A4 1 B4 .5 C#5 .5 D5 1 E5 .5 F#5 .5 G5 1 F#5 1 E5 1 D5 2 D5 1.5 C5 .5 B4 1 A4 1 G4 1 A4 1 B4 1 G4 1 E5 .5 E5 .5 E5 .5 E5 .5 D5 1.5 C5 .5 B4 1 A4 1 G4 2'],
+ ['Joy to the World',.34,'C5 2 B4 1.5 A4 .5 G4 3 F4 1 E4 2 D4 2 C4 3 G4 1 A4 3 A4 1 B4 3 B4 1 C5 3 C5 1 C5 1 B4 1 A4 1 G4 1 G4 1.5 F4 .5 E4 1 C5 1 C5 1 B4 1 A4 1 G4 1 G4 1.5 F4 .5 E4 1 E4 1 E4 1 E4 1 E4 1 E4 .5 F4 .5 G4 3 F4 .5 E4 .5 D4 1 D4 1 D4 1 D4 .5 E4 .5 F4 3 E4 .5 D4 .5 C4 1 C5 2 A4 1 G4 1.5 F4 .5 E4 1 F4 1 E4 2 D4 2 C4 4'],
+ ['O Christmas Tree',.36,'D4 1 G4 1.5 G4 .5 G4 2 A4 1 B4 1.5 B4 .5 B4 2 B4 1 A4 1 B4 1 C5 2 F#4 1 A4 1 G4 2 D5 1 D5 1 B4 1 E5 2 D5 1 D5 1 C5 1 C5 2 C5 1 C5 1 A4 1 D5 2 C5 1 C5 1 B4 1 B4 2 D4 1 G4 1.5 G4 .5 G4 2 A4 1 B4 1.5 B4 .5 B4 2 B4 1 A4 1 B4 1 C5 2 F#4 1 A4 1 G4 3']
+].map(([title,spb,str])=>{const a=str.split(' '),notes=[];let b=0;for(let i=0;i<a.length;i+=2){const d=+a[i+1];notes.push([a[i],b,d]);b+=d}return{title,artist:'Hộp nhạc Noel',spb,notes,len:b}});
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const hz=n=>{const m=n.match(/^([A-G])(#?)(\d)$/);return 440*2**((SEMI[m[1]]+(m[2]?1:0)+(+m[3]+1)*12-69)/12)};
+const audio=new Audio();audio.preload='auto';
+let cur=0, playing=false, bus=null, startAt=0, pos=0, endTimer=0;
+function stopSynth(){clearTimeout(endTimer);if(bus){const b=bus,c=getAC();b.gain.setTargetAtTime(0,c.currentTime,.03);setTimeout(()=>b.disconnect(),300);bus=null}}
+function playSynth(from){const c=getAC();if(!c)return;const s=SONGS[cur];bus=c.createGain();bus.gain.value=.9;
+ const dl=c.createDelay(),fb=c.createGain(),wet=c.createGain();dl.delayTime.value=.27;fb.gain.value=.28;wet.gain.value=.28;
+ bus.connect(c.destination);bus.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(c.destination);
+ const t0=c.currentTime+.06;startAt=t0-from*s.spb;
+ s.notes.forEach(([n,b,d])=>{if(b<from-.01)return;const t=t0+(b-from)*s.spb,f=hz(n),len=Math.max(.5,d*s.spb*1.3);
+  [[f,'triangle',.11],[f*2,'sine',.035],[f/2,'sine',d>=1?.05:0]].forEach(([fr,ty,a])=>{if(!a)return;const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=fr;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g).connect(bus);o.start(t);o.stop(t+len+.05)})});
+ endTimer=setTimeout(()=>go(cur+1,true),((s.len-from)*s.spb+1.2)*1000)}
+const tracks=()=>SONGS;
+function render(){const s=SONGS[cur];$('np').textContent=s.title;$('na').textContent=s.artist;
+ $('player').classList.toggle('playing',playing);$('pplay').setAttribute('aria-label',playing?'Tạm dừng':'Phát');
+ $('pplay').innerHTML=playing?'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>';
+ $('tl').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur))}
+function drawList(){$('tl').innerHTML=SONGS.map((s,i)=>'<li><button data-i="'+i+'"></button></li>').join('');
+ $('tl').querySelectorAll('button').forEach(b=>{const s=SONGS[+b.dataset.i];b.textContent=s.title;b.onclick=()=>go(+b.dataset.i,true)});render()}
+function pause(){if(!playing)return;const s=SONGS[cur];if(s.url)audio.pause();else{pos=Math.max(0,(getAC().currentTime-startAt)/s.spb);stopSynth()}playing=false;render()}
+function resume(){const s=SONGS[cur];playing=true;if(s.url){audio.play().catch(()=>{playing=false;render()})}else playSynth(pos);render()}
+function go(i,play){const was=playing||play;pause();audio.pause();cur=(i+SONGS.length)%SONGS.length;pos=0;const s=SONGS[cur];if(s.url){audio.src=s.url;audio.currentTime=0}if(was)resume();else render()}
+audio.onended=()=>go(cur+1,true);
+$('pplay').onclick=()=>playing?pause():resume();$('pprev').onclick=()=>go(cur-1,playing);$('pnext').onclick=()=>go(cur+1,playing);
+$('pmini').onclick=()=>{const o=$('player').classList.toggle('open');$('pmini').setAttribute('aria-expanded',o)};
+drawList();
+window.__musicOn=()=>playing;
+
+// string lights across the top of the page
+function drawLights(){const w=innerWidth,h=62,sw=Math.max(2,Math.round(w/330)),seg=w/sw;let path='',bulbs='',k=0;
+ for(let i=0;i<sw;i++){const x0=i*seg,x1=x0+seg,cm=(x0+x1)/2,nb=Math.max(4,Math.round(seg/46));path+='M'+x0+' 2 Q'+cm+' '+h+' '+x1+' 2 ';
+  for(let j=1;j<nb;j++){const u=j/nb,x=(1-u)**2*x0+2*(1-u)*u*cm+u*u*x1,y=(1-u)**2*2+2*(1-u)*u*h+u*u*2;
+   bulbs+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><rect x="-2.5" y="-1" width="5" height="5" rx="1" fill="#4a5560"/><ellipse class="b c'+(k%4)+'" cy="9" rx="4.3" ry="6.8" style="animation-delay:-'+((k*.53)%1.8).toFixed(2)+'s"/></g>';k++}}
+ $('lights').innerHTML='<svg aria-hidden="true"><path d="'+path+'" stroke="#2f4034" stroke-width="2" fill="none"/>'+bulbs+'</svg>'}
+drawLights();addEventListener('resize',drawLights);
+
+$('open').onclick=()=>{$('letter').hidden=false;if(!window.__musicOn())chime();hearts();$('close').focus()};
 let pi=0;const NP=PH.length,showPh=i=>{pi=(i+NP)%NP;$('big').src=PH[pi];$('pn').textContent=(pi+1)+'/'+NP};
 const openAlbum=i=>{showPh(i);$('album').hidden=false;$('aclose').focus()};
 $('lp').innerHTML=PH.map((u,i)=>'<img alt="Ảnh '+(i+1)+'" data-i="'+i+'">').join('');
@@ -364,16 +489,23 @@ function tint(on){for(let i=0;i<NS;i++){const p=on&&pink[i];col[i*3]=1;col[i*3+1
 
 // interaction: drag to turn and shake
 let energy=1.2, rotV=.0, tilt=0, tiltV=0, wob=0, drag=null, idle=0, revealT=0, revealOn=false;
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};stage.setPointerCapture(e.pointerId);$('hint').style.opacity=0});
+stage.addEventListener('pointerdown',e=>{getAC();drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};stage.setPointerCapture(e.pointerId);$('hint').style.opacity=0});
 stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
  globe.rotation.y+=dx*.008;rotV=dx*.5;tilt=Math.max(-.35,Math.min(.35,tilt+dy*.004));
- energy=Math.min(4,energy+Math.hypot(dx,dy)*.012);wob=Math.min(1,wob+Math.hypot(dx,dy)*.004);idle=0});
-const ray=new T.Raycaster(), pv2=new T.Vector2();
+ energy=Math.min(4,energy+Math.hypot(dx,dy)*.012);window.__ring(Math.hypot(dx,dy));wob=Math.min(1,wob+Math.hypot(dx,dy)*.004);idle=0});
+const ray=new T.Raycaster(), pv2=new T.Vector2(), hv=new T.Vector3();
+// tap a character: it hops and says something sweet
+const LINES=[['Thương anh nhiều lắm!','Anh ơi, Noel vui nha!','Ôm em cái nào','Anh là quà Noel của em'],['Em iuu ơi!','Noel này có em rồi','Thương em nhất trên đời','Đi chơi Noel với anh nha?']];
+const jumpAt=[-9e9,-9e9], said=[0,0];let talk=-1, talkAt=0;
+function poke(i){jumpAt[i]=performance.now();talk=i;talkAt=jumpAt[i];const b=$('bubble');b.hidden=true;void b.offsetWidth;b.textContent=LINES[i][said[i]++%LINES[i].length]+' ♥';b.hidden=false;bell(.6);bell(.4,.08)}
+window.__poke=poke;
+const hop=i=>{const d=(performance.now()-jumpAt[i])/1000;return d<.7?Math.sin(d/.7*Math.PI)*.085:0};
 const up=e=>{if(drag&&e&&e.type==='pointerup'&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6){
  const r=renderer.domElement.getBoundingClientRect();pv2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pv2,camera);
- const hit=ray.intersectObjects(pols,true)[0];if(hit){let o=hit.object;while(o&&o.userData.i===undefined)o=o.parent;if(o)window.__openAlbum(o.userData.i)}}
+ const hit=ray.intersectObjects(pols,true)[0];if(hit){let o=hit.object;while(o&&o.userData.i===undefined)o=o.parent;if(o)window.__openAlbum(o.userData.i)}
+ else{const hc=ray.intersectObjects([A,B],true)[0];if(hc){let o=hc.object;while(o&&o!==A&&o!==B)o=o.parent;if(o)poke(o===A?0:1)}}}
  drag=null};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-$('shake').onclick=()=>{energy=3.5;wob=1;rotV=(Math.random()<.5?-1:1)*4;idle=0};
+$('shake').onclick=()=>{window.__shakeBells();energy=3.5;wob=1;rotV=(Math.random()<.5?-1:1)*4;idle=0};
 
 window.__globe={reveal(on){revealOn=on;tint(on);if(on){energy=Math.max(energy,2.5);wob=1}}};
 if(revealed)window.__globe.reveal(true);
@@ -389,6 +521,84 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 const ro=new ResizeObserver(fit);ro.observe(document.querySelector('.top'));ro.observe(document.querySelector('.bottom'));
+
+// 3D record player in the left panel
+const deckEl=$('deck'), rD=new T.WebGLRenderer({antialias:true,alpha:true});rD.setPixelRatio(Math.min(devicePixelRatio,2));rD.outputEncoding=T.sRGBEncoding;deckEl.appendChild(rD.domElement);
+const s2=new T.Scene(), c2=new T.PerspectiveCamera(32,204/224,.1,30);c2.position.set(0,2.6,6.6);c2.lookAt(0,1.02,0);
+s2.add(new T.HemisphereLight(0xdfe6ff,0x3b2a55,.75));const l2=new T.DirectionalLight(0xffffff,.9);l2.position.set(2,4,2.5);s2.add(l2);
+const tt=new T.Group();s2.add(tt);
+const M2=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o)), add2=(g,m,x,y,z,p=tt)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);p.add(k);return k};
+// gramophone: wooden cabinet, record on top, brass horn
+const woodTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);
+ g.addColorStop(0,'#a8552a');g.addColorStop(1,'#7a3418');x.fillStyle=g;x.fillRect(0,0,256,128);
+ for(let i=0;i<70;i++){x.strokeStyle='rgba(60,20,5,'+(.08+Math.random()*.15)+')';x.lineWidth=1+Math.random()*1.5;const y=Math.random()*128;x.beginPath();x.moveTo(0,y);
+  x.bezierCurveTo(80,y+(Math.random()-.5)*10,170,y+(Math.random()-.5)*10,256,y+(Math.random()-.5)*6);x.stroke()}
+ const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+const woodM=M2(0xffffff,{map:woodTex,roughness:.45}), darkWood=M2(0x4a1d10,{roughness:.4}), goldM=M2(0xffd36e,{roughness:.25,metalness:.7}), blackM=M2(0x18161b,{roughness:.35});
+add2(new T.BoxGeometry(2.2,.1,1.56),darkWood,0,.05,0);
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z])=>add2(new T.BoxGeometry(.18,.06,.18),darkWood,x*.98,-.03,z*.68));
+add2(new T.BoxGeometry(2,.56,1.4),woodM,0,.38,0);
+add2(new T.BoxGeometry(2.16,.08,1.54),darkWood,0,.7,0);
+[-1,1].forEach(sx=>add2(new T.BoxGeometry(.04,.56,.04),goldM,sx*1.0,.38,.7));
+const grill=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#1c1210';x.beginPath();x.arc(64,64,64,0,7);x.fill();
+ x.strokeStyle='#6b4a2a';x.lineWidth=2;for(let r=12;r<64;r+=10){x.beginPath();x.arc(64,64,r,0,7);x.stroke()}for(let i=0;i<16;i++){const a=i/16*Math.PI*2;x.beginPath();x.moveTo(64,64);x.lineTo(64+Math.cos(a)*62,64+Math.sin(a)*62);x.stroke()}
+ const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+[-1,1].forEach(sx=>{add2(new T.CircleGeometry(.17,32),M2(0xffffff,{map:grill,roughness:.7}),sx*.58,.36,.702);
+ add2(new T.TorusGeometry(.17,.018,8,32),goldM,sx*.58,.36,.705)});
+const pc=document.createElement('canvas');pc.width=256;pc.height=80;{const x=pc.getContext('2d');x.fillStyle='#e9c46a';x.fillRect(0,0,256,80);x.strokeStyle='#8a5a1c';x.lineWidth=6;x.strokeRect(5,5,246,70);
+ x.fillStyle='#5a2a10';x.font='800 38px "Baloo 2",Nunito,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Noel 2026',128,44)}
+const pt=new T.CanvasTexture(pc);pt.encoding=T.sRGBEncoding;
+add2(new T.BoxGeometry(.4,.125,.02),[goldM,goldM,goldM,goldM,M2(0xffffff,{map:pt,roughness:.35,metalness:.3}),goldM],0,.53,.705);
+add2(new T.BoxGeometry(.42,.07,.02),blackM,0,.29,.705);
+const ledM=new T.MeshStandardMaterial({color:0x552222,emissive:0xffb347,emissiveIntensity:0});
+add2(new T.BoxGeometry(.3,.03,.01),ledM,0,.29,.717);
+[-1,1].forEach(sx=>{const k=add2(new T.CylinderGeometry(.045,.05,.05,20),goldM,sx*.3,.29,.72);k.rotation.x=Math.PI/2});
+add2(new T.CylinderGeometry(.6,.6,.04,48),blackM,-.12,.76,.08);
+const vc=document.createElement('canvas');vc.width=vc.height=512;{const x=vc.getContext('2d');x.fillStyle='#141318';x.beginPath();x.arc(256,256,256,0,7);x.fill();
+ for(let r=250;r>92;r-=3){x.strokeStyle=r%9?'rgba(255,255,255,.05)':'rgba(255,255,255,.1)';x.lineWidth=1;x.beginPath();x.arc(256,256,r,0,7);x.stroke()}
+ const sh=x.createLinearGradient(0,0,512,512);sh.addColorStop(.35,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.13)');sh.addColorStop(.65,'rgba(255,255,255,0)');x.fillStyle=sh;x.beginPath();x.arc(256,256,250,0,7);x.fill();
+ x.fillStyle='#d8344a';x.beginPath();x.arc(256,256,88,0,7);x.fill();x.strokeStyle='#ffd36e';x.lineWidth=4;x.beginPath();x.arc(256,256,80,0,7);x.stroke();
+ x.fillStyle='#ffd36e';x.font='800 30px "Baloo 2",Nunito,sans-serif';x.textAlign='center';x.fillText('Noel 2026',256,236);
+ x.translate(256,282);x.beginPath();x.moveTo(0,14);x.bezierCurveTo(-26,-4,-14,-24,0,-10);x.bezierCurveTo(14,-24,26,-4,0,14);x.fill();x.setTransform(1,0,0,1,0,0);
+ x.fillStyle='#ddd';x.beginPath();x.arc(256,256,7,0,7);x.fill()}
+const vt=new T.CanvasTexture(vc);vt.encoding=T.sRGBEncoding;vt.anisotropy=4;
+const recM=new T.MeshStandardMaterial({map:vt,roughness:.35,metalness:.2});
+const rec=add2(new T.CylinderGeometry(.56,.56,.02,64),[blackM,recM,blackM],-.12,.79,.08);
+add2(new T.CylinderGeometry(.016,.016,.07,12),M2(0xdddddd,{metalness:.8,roughness:.2}),-.12,.82,.08);
+const pivot=new T.Group();pivot.position.set(.78,.74,-.42);tt.add(pivot);
+add2(new T.CylinderGeometry(.1,.12,.08,24),goldM,0,.04,0,pivot);
+const arm=new T.Group();arm.position.y=.12;pivot.add(arm);
+add2(new T.SphereGeometry(.06,16,12),blackM,0,0,0,arm);
+const rod=add2(new T.CylinderGeometry(.014,.014,.95,10),M2(0xd8d8e0,{metalness:.85,roughness:.2}),0,-.02,.47,arm);rod.rotation.x=Math.PI/2+.04;
+add2(new T.BoxGeometry(.08,.05,.15),blackM,0,-.05,.96,arm);
+add2(new T.CylinderGeometry(.045,.045,.1,12),blackM,0,0,-.1,arm).rotation.x=Math.PI/2;
+// brass horn on a curved neck
+const brass=M2(0xc8903e,{metalness:.75,roughness:.28,side:T.DoubleSide});
+const neckPts=[new T.Vector3(-.82,.74,-.5),new T.Vector3(-.82,1.05,-.55),new T.Vector3(-.8,1.35,-.5),new T.Vector3(-.74,1.55,-.36)];
+add2(new T.TubeGeometry(new T.CatmullRomCurve3(neckPts),24,.055,12),brass,0,0,0);
+add2(new T.CylinderGeometry(.1,.1,.05,20),goldM,-.82,.765,-.5);
+const hProf=[];for(let i=0;i<=24;i++){const u=i/24;hProf.push(new T.Vector2(.05+.62*u**2.6,u*.95))}
+const hornG=new T.LatheGeometry(hProf,64);{const pa=hornG.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i),u=y/.95,a=Math.atan2(z,x),k=1+.07*u*u*Math.cos(a*10);pa.setX(i,x*k);pa.setZ(i,z*k)}hornG.computeVertexNormals()}
+const horn=add2(hornG,brass,-.74,1.55,-.36);
+const hornIn=add2(new T.CircleGeometry(.05,16),M2(0x2a1a0c),-.74,1.55,-.36);
+const dir=new T.Vector3(-.12,.72,.68).normalize();horn.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);
+const hRim=add2(new T.TorusGeometry(.67,.022,8,64),brass,0,0,0);hRim.position.copy(new T.Vector3(-.74,1.55,-.36).addScaledVector(dir,.95));hRim.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),dir);
+hornIn.quaternion.copy(horn.quaternion);
+const dGlow=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0xffb347,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0}));dGlow.scale.set(.5,.25,1);dGlow.position.set(0,.29,.73);tt.add(dGlow);
+const notesG=[];for(let i=0;i<3;i++){const m=new T.SpriteMaterial({map:glowTex,color:[0xffd36e,0xff8aa0,0xffffff][i],transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0});const sp=new T.Sprite(m);sp.scale.set(.14,.14,1);tt.add(sp);notesG.push(sp)}
+let armA=0, spinV=0, dragD=null, yaw=.35, yawV=0;
+deckEl.addEventListener('pointerdown',e=>{dragD=e.clientX;deckEl.setPointerCapture(e.pointerId)});
+deckEl.addEventListener('pointermove',e=>{if(dragD===null)return;yawV=(e.clientX-dragD)*.01;yaw+=yawV;dragD=e.clientX});
+const endD=()=>{dragD=null};deckEl.addEventListener('pointerup',endD);deckEl.addEventListener('pointercancel',endD);
+let dW=0,dH=0;
+function drawDeck(dt,t){if(!deckEl.offsetParent)return;const w=deckEl.clientWidth,h=deckEl.clientHeight;if(w!==dW||h!==dH){dW=w;dH=h;rD.setSize(w,h,false);c2.aspect=w/h;c2.updateProjectionMatrix()}
+ const on=window.__musicOn();armA+=((on?.62:-.1)-armA)*Math.min(1,dt*3);arm.rotation.y=-armA+.0;
+ spinV+=((on?3.5:0)-spinV)*Math.min(1,dt*2);rec.rotation.y-=spinV*dt;
+ if(dragD===null){yawV*=Math.exp(-3*dt);yaw+=yawV;yaw+=(.22+Math.sin(t*.5)*.12-yaw)*Math.min(1,dt*.8)}tt.rotation.y=yaw;tt.position.set(.18,Math.sin(t*1.4)*.02,0);
+ const pulse=on?.6+.4*Math.sin(t*4):0;ledM.emissiveIntensity=pulse*1.5;dGlow.material.opacity=pulse*.7;
+ notesG.forEach((sp,i)=>{const ph=(t*.45+i/3)%1;sp.position.copy(hRim.position).addScaledVector(dir,.1+ph*.6);sp.position.x+=Math.sin(t*2+i*2)*.15;sp.material.opacity=on?Math.sin(ph*Math.PI)*.9:0});
+ rD.render(s2,c2)}
+document.fonts&&document.fonts.load('800 30px "Baloo 2"').then(()=>{},()=>{});
 
 const clock=new T.Clock();let t=0;
 function frame(){
@@ -419,8 +629,10 @@ function frame(){
  revealT+=((revealOn?1:0)-revealT)*Math.min(1,dt*2);
  heart.scale.setScalar(Math.max(.001,1.7*revealT*(1+Math.sin(t*3)*.06)));heart.position.y=GROUND+.78+Math.sin(t*1.6)*.025;heart.rotation.y=Math.sin(t*.9)*.5;
  warm.intensity=.5+revealT*.7;
- const lean=revealT*.14;A.rotation.z=-lean;B.rotation.z=lean;A.position.y=B.position.y=GROUND+Math.abs(Math.sin(t*2.2))*.012*revealT;
- renderer.render(scene,camera);requestAnimationFrame(frame);
+ const lean=revealT*.14;A.rotation.z=-lean;B.rotation.z=lean;const bob=Math.abs(Math.sin(t*2.2))*.012*revealT;A.position.y=GROUND+bob+hop(0);B.position.y=GROUND+bob+hop(1);
+ if(talk>=0){const b=$('bubble');if(performance.now()-talkAt>2600){b.hidden=true;talk=-1}else{const ch=talk?B:A;ch.localToWorld(hv.set(0,.47,0));hv.project(camera);
+  b.style.left=((hv.x+1)/2*innerWidth)+'px';b.style.top=((1-hv.y)/2*innerHeight-6)+'px'}}
+ renderer.render(scene,camera);drawDeck(dt,t);requestAnimationFrame(frame);
 }
 frame();
 }
